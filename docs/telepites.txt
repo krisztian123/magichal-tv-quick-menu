@@ -6,3 +6,9 @@ A HA alkalmazásáruházából telepítsd és indítsd a Magichal TV Menu 0.3.1-
 A tévé újraindítása után nyisd meg az appot. A 0.4.x régi szerverével együtt ne futtasd; a korábbi kísérleti telepítések migrációja nem automatikus.
 A webes konfigurátor HTTP-t használ, csak megbízható belső hálózaton érhető el biztonságosan; ne tedd ki az internetre.
 Teszt: LG OLED55A13LA, webOS 6.6.0 build 2001, firmware 03.60.96, Node.js 8.12.0. A helyben javított 0.5.2 működött, az új 0.5.3 IPK tiszta telepítését még ellenőrizni kell.
+
+Ajánlott kiegészítő a teljes élményhez: LG Input Hook (https://repo.webosbrew.org/apps/org.webosbrew.inputhook/).
+Telepítsd a Homebrew Channelből, nyisd meg egyszer, majd a http://TV_IP:1842 webes felületén adj hozzá egy gombot (például a zöldet, a tesztelt távirányítón 399-es kód; a saját távirányítód kódját ellenőrizd a naplóban).
+Válaszd az Execute műveletet, és illeszd be a webes mezőbe ezt a parancsot:
+luna-send -n 1 luna://com.webos.applicationManager/launch '{"id":"com.magichal.haoverlay"}'
+Mentsd el. A kiválasztott gomb megnyitja a gyorsmenüt, a Vissza gomb bezárja. Nincs szükség SSH-ra vagy konzolra. A gomb eredeti funkcióját a hozzárendelés felülírja. Az LG Input Hook opcionális, független alkalmazás.

@@ -4,6 +4,12 @@ Home Assistant quick controls for rooted LG webOS TVs. TV app **0.5.3**, Home As
 
 The first working hardware-tested configuration is the v0.5.2 package with the storage-path fix now included in v0.5.3. The final rebuilt v0.5.3 IPK still needs a clean installation check.
 
+## Screenshot
+
+![Magichal TV Quick Menu v0.5.3 running over the PlayStation home screen](magichal-tv-quick-menu-preview.jpg)
+
+*Actual TV screenshot: compact overlay with customizable tiles, switches, a camera tile and a temperature sensor. Personal information and the private camera image have been masked.*
+
 ## Installation
 
 1. On an already rooted LG TV with Homebrew Channel, add this repository:

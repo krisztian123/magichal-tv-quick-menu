@@ -16,6 +16,23 @@ The first working hardware-tested configuration is the v0.5.2 package with the s
 
 No Linux, SSH or console is required for a new installation. Rooted TV with Homebrew Channel and a Supervisor-managed HA installation are prerequisites. Home Assistant Container does not include the app store. Open the TV app after a reboot to start its configuration service. The TV interface shows controls; settings are managed in the browser.
 
+## Recommended: one-button remote access
+
+For the full experience, we recommend installing [LG Input Hook](https://repo.webosbrew.org/apps/org.webosbrew.inputhook/) from the Homebrew Channel. This optional app lets you open Magichal TV Quick Menu directly from a remote-control button, without navigating to the TV's app launcher.
+
+1. Install and launch LG Input Hook once.
+2. Open its web configuration interface at `http://TV_IP:1842` and sign in.
+3. Add a keybind for a spare remote button (for example, green, key ID 399 on our tested remote). Use the input log to verify the key ID for your own remote.
+4. Choose **Execute** and paste the following command into the web interface:
+
+   ```sh
+   luna-send -n 1 luna://com.webos.applicationManager/launch '{"id":"com.magichal.haoverlay"}'
+   ```
+
+5. Save changes. Press your chosen button to open the quick menu; use Back to dismiss it.
+
+This setup is optional and requires no terminal or SSH. Remapping a button replaces its original action; choose a button you do not need. LG Input Hook is an independent third-party project.
+
 ## Tested environment
 
 | Component | Tested environment |

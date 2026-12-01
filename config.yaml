@@ -1,0 +1,16 @@
+name: Magichal TV Menu
+version: '0.3.1'
+slug: magichal_tv_menu
+description: LG webOS okosotthon csempék és sorrend szerkesztése
+arch: [amd64, aarch64, armv7]
+startup: application
+boot: auto
+init: false
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:television-dashboard
+panel_title: TV Quick Menu
+panel_admin: true
+homeassistant_api: true
+options: {}
+schema: {}

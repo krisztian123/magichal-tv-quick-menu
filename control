@@ -1,0 +1,8 @@
+Package: com.magichal.haoverlay
+Version: 0.5.0
+Section: misc
+Priority: optional
+Architecture: all
+Installed-Size: 64
+Description: Magichal compact Home Assistant menu with bundled web setup
+webOS-Package-Format-Version: 2

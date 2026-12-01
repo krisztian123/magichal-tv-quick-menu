@@ -1,38 +1,20 @@
 # Magichal TV Quick Menu
 
-Home Assistant quick menu for rooted LG webOS TVs.
+Experimental **0.5.0** console-free installation candidate for rooted LG webOS TVs. HA app 0.3.1. Not hardware-tested; do not advertise the repository as ready until a release is verified.
 
-**Development status:** experimental. The console-free installation flow below is the target for the next release, not an available release yet. Hardware testing is required.
+## Target user setup
 
-## End-user installation (planned)
+1. In Homebrew Channel, add `https://raw.githubusercontent.com/krisztian123/magichal-tv-quick-menu/main/repo.json` (requires a published release with IPK and manifest).
+2. Install and open Magichal TV Quick Menu. The bundled JS service starts its HTTP server; the overlay displays the configuration address if no token is saved.
+3. Open `http://TV_IP:8765` on a trusted LAN. Sign in with `admin/admin`, change the password, set the HA URL and long-lived access token, save.
+4. In HA OS Settings → Apps → App store → Repositories, add `https://github.com/krisztian123/magichal-tv-quick-menu`. Install/start Magichal TV Menu; open Ingress, add tiles and save.
 
-### LG webOS TV
+No Linux or console on the end-user side. HA OS/Supervisor and an already rooted TV with Homebrew Channel are required. The JS service keeps an activity alive; behavior on real hardware must be verified. After a reboot, open the app again. No automatic root boot hook is installed.
 
-1. Open Homebrew Channel on a rooted TV.
-2. Add the Magichal Homebrew repository (feed URL to be published with the first tested release).
-3. Install Magichal TV Quick Menu.
-4. Open the application once. It starts its bundled background HTTP service and shows the setup address if it is not configured.
-5. On a phone or computer on the same trusted LAN, open `http://TV_IP:8765`.
-6. Sign in as `admin` with password `admin`, then change the password before configuring anything else.
-7. Enter the Home Assistant URL and a long-lived access token, test the connection, and save.
+## Important security and migration notes
 
-The overlay is for device controls only. All settings are in the browser. Closing or hiding the overlay should not interrupt the configuration service during its intended background lifetime. Reopening the app must restart the service if necessary.
+Port 8765 uses HTTP. Never expose it to the internet; use a trusted network. Credentials are stored in the service's private home directory with restrictive permissions; the web password is salted PBKDF2-SHA256. The HA token is stored for use by the TV and is not returned through the HTTP UI. The service checks Luna sender identity before providing configuration; verify this and filesystem isolation on the target TV. The prototype 0.4.x used a different root-managed background process and boot hook: it is NOT automatically migrated. It may occupy port 8765; test clean installations first. Do not claim that upgrade from 0.4.x is console-free until a migration has been tested. New 0.5.x installs must be tested for data retention on upgrades. No default real HA credentials.
 
-### Home Assistant OS
+## Development / publication
 
-1. Open Settings → Apps (Add-ons) → App store → Repositories.
-2. Add `https://github.com/krisztian123/magichal-tv-quick-menu`.
-3. Install and start Magichal TV Menu.
-4. Open its web UI and select, arrange and style the tiles.
-
-This repository installation is planned; the app files must be published before it works. Home Assistant Container does not provide the Supervisor app store.
-
-## Security
-
-Rooted TV and Homebrew Channel are prerequisites. Do not expose port 8765 to the internet. HTTP is unencrypted. Use a trusted LAN; first-use default credentials are public, so change them immediately. Store credentials using salted password hashing and keep runtime configuration and HA tokens out of the repository. Never return the saved token in browser configuration responses. Avoid a general-purpose root execution endpoint in the new design. The project is not production-audited.
-
-## Development
-
-Previous prototype: TV 0.4.1 / HA app 0.3.0. Developer build scripts are not end-user requirements. See [console-free release design](docs/console-free-release.md).
-
-No license has been selected yet.
+GitHub Actions builds test IPK and manifest. After actual hardware testing, create a release and attach both assets with their original file names. Do not publish untested builds as stable. Homebrew feed resolves the latest published release. Developers can also run `sh scripts/build-ipk.sh` and `python3 scripts/manifest.py`; end users never need these commands. No license selected yet.

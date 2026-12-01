@@ -1,0 +1,14 @@
+dist/
+__pycache__/
+*.pyc
+.env
+.env.*
+auth.json
+password
+*.pem
+*.key
+*backup*
+
+config.js
+config.json
+.magichal-haoverlay/

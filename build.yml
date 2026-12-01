@@ -1,0 +1,22 @@
+name: Build test IPK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate source
+        run: |
+          find tv-app -name '*.js' -exec node --check {} \;
+          python3 -m py_compile magichal_tv_menu/server.py
+      - run: sh scripts/build-ipk.sh
+      - run: python3 scripts/manifest.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: magichal-webos-test-package
+          path: dist/

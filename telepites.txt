@@ -1,0 +1,7 @@
+0.5.0 – kísérleti kiadás, hardveres teszt még szükséges.
+A TV Homebrew repo címe: https://raw.githubusercontent.com/krisztian123/magichal-tv-quick-menu/main/repo.json
+Csak akkor működik, ha a GitHub Releases alatt megjelent az IPK és a manifest.
+HA repo: https://github.com/krisztian123/magichal-tv-quick-menu
+A TV-app megnyitása után a böngészőben http://TV_IP:8765, admin/admin, kötelező jelszócsere, HA URL és token mentése.
+A HA app Ingress felületén válaszd ki a csempéket.
+A 0.4.x régi szerverével együtt ne futtasd: portütközés lehetséges, az átállás még nincs automatizálva. Új telepítésekhez nem kell konzol.

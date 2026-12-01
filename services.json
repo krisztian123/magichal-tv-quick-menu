@@ -1,0 +1,14 @@
+{
+  "services": [
+    {
+      "name": "com.magichal.haoverlay.service",
+      "description": "Magichal setup",
+      "commands": [
+        {
+          "name": "start",
+          "public": false
+        }
+      ]
+    }
+  ]
+}

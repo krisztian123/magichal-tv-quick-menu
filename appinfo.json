@@ -1,0 +1,17 @@
+{
+  "id": "com.magichal.haoverlay",
+  "version": "0.5.0",
+  "vendor": "Magichal",
+  "type": "web",
+  "main": "index.html",
+  "title": "HA Quick Menu",
+  "icon": "icon.png",
+  "defaultWindowType": "overlay",
+  "transparent": true,
+  "handlesRelaunch": true,
+  "disableBackHistoryAPI": true,
+  "resolution": "1920x1080",
+  "visible": true,
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false
+}

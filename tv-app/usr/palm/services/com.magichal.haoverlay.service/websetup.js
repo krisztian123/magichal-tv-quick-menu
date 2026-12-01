@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 'use strict';
-// Magichal HA Quick Menu v0.5.2 browser configurator, Node.js >= 8.12.
+// Magichal HA Quick Menu v0.5.3 browser configurator, Node.js >= 8.12.
 // Persistent authenticated setup server: never returns the saved token to the browser.
 var http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), qs = require('querystring');
 var host = process.env.HAQUICKMENU_BIND || '0.0.0.0';
 var os = require('os');
 var port = 8765;
-var stateDir=process.env.HAQUICKMENU_STATE || path.join(os.homedir(),'.magichal-haoverlay');
+var stateDir=process.env.HAQUICKMENU_STATE || '/media/internal/.magichal-haoverlay';
 try { fs.mkdirSync(stateDir,448); } catch(e) { if(e.code!=='EEXIST')throw e; }
 var stat=fs.lstatSync(stateDir);
 if(!stat.isDirectory() || stat.isSymbolicLink() || (process.getuid && stat.uid!==process.getuid()))throw Error('Invalid settings directory');
@@ -66,7 +66,7 @@ function passwordForm(message) {
 function form(message) {
   if(credentials.mustChange)return page(passwordForm('Első belépés: változtasd meg az alapértelmezett jelszót.'));
   var cfg = oldConfig(), source=cfg.source==='label'?'label':'addon';
-  return page((message?'<p><strong>'+esc(message)+'</strong></p>':'')+'<p>TV kapcsolat • v0.5.2</p><form method="post" action="/"><input type="hidden" name="csrf" value="'+csrf+'"><label for="url">Home Assistant URL</label><input id="url" name="url" type="url" required value="'+esc(cfg.url || 'http://homeassistant.local:8123')+'"><label for="source">Csempék forrása</label><select id="source" name="source"><option value="addon"'+(source==='addon'?' selected':'')+'>HA add-on – saját csempék és sorrend</option><option value="label"'+(source==='label'?' selected':'')+'>HA címke – automatikus lista</option></select><label for="label">Címke (csak címke módban)</label><input id="label" name="label" maxlength="120" required value="'+esc(cfg.label || 'TV Quick Menu')+'"><label for="token">Hosszú élettartamú HA-token</label><input id="token" name="token" type="password" '+(cfg.token?'':'required')+' maxlength="4096" autocomplete="off" placeholder="'+(cfg.token?'Mentett token – üresen hagyva megmarad':'Illeszd be a HA tokent')+'"><button type="submit">Mentés a tévére</button></form><p><a href="'+esc(cfg.url || 'http://homeassistant.local:8123')+'/hassio/store" target="_blank" rel="noopener noreferrer">HA add-on: csempék és sorrend szerkesztése</a></p><small>A mentett tokent nem küldjük vissza. A webfelület a háttérszolgáltatás futása alatt érhető el. A TV gyorsmenüje automatikusan átveszi az új beállításokat. HTTP: csak megbízható belső hálózaton használd.</small>'+passwordForm());
+  return page((message?'<p><strong>'+esc(message)+'</strong></p>':'')+'<p>TV kapcsolat • v0.5.3</p><form method="post" action="/"><input type="hidden" name="csrf" value="'+csrf+'"><label for="url">Home Assistant URL</label><input id="url" name="url" type="url" required value="'+esc(cfg.url || 'http://homeassistant.local:8123')+'"><label for="source">Csempék forrása</label><select id="source" name="source"><option value="addon"'+(source==='addon'?' selected':'')+'>HA add-on – saját csempék és sorrend</option><option value="label"'+(source==='label'?' selected':'')+'>HA címke – automatikus lista</option></select><label for="label">Címke (csak címke módban)</label><input id="label" name="label" maxlength="120" required value="'+esc(cfg.label || 'TV Quick Menu')+'"><label for="token">Hosszú élettartamú HA-token</label><input id="token" name="token" type="password" '+(cfg.token?'':'required')+' maxlength="4096" autocomplete="off" placeholder="'+(cfg.token?'Mentett token – üresen hagyva megmarad':'Illeszd be a HA tokent')+'"><button type="submit">Mentés a tévére</button></form><p><a href="'+esc(cfg.url || 'http://homeassistant.local:8123')+'/hassio/store" target="_blank" rel="noopener noreferrer">HA add-on: csempék és sorrend szerkesztése</a></p><small>A mentett tokent nem küldjük vissza. A webfelület a háttérszolgáltatás futása alatt érhető el. A TV gyorsmenüje automatikusan átveszi az új beállításokat. HTTP: csak megbízható belső hálózaton használd.</small>'+passwordForm());
 }
 function store(data) {
   var u = String(data.url || '').trim().replace(/\/+$/, '');

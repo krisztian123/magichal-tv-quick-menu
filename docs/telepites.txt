@@ -1,7 +1,8 @@
-0.5.0 – kísérleti kiadás, hardveres teszt még szükséges.
-A TV Homebrew repo címe: https://raw.githubusercontent.com/krisztian123/magichal-tv-quick-menu/main/repo.json
-Csak akkor működik, ha a GitHub Releases alatt megjelent az IPK és a manifest.
-HA repo: https://github.com/krisztian123/magichal-tv-quick-menu
-A TV-app megnyitása után a böngészőben http://TV_IP:8765, admin/admin, kötelező jelszócsere, HA URL és token mentése.
-A HA app Ingress felületén válaszd ki a csempéket.
-A 0.4.x régi szerverével együtt ne futtasd: portütközés lehetséges, az átállás még nincs automatizálva. Új telepítésekhez nem kell konzol.
+Magichal TV Quick Menu 0.5.3 – első működő, hardveren kipróbált konfiguráció.
+TV Homebrew repository: https://raw.githubusercontent.com/krisztian123/magichal-tv-quick-menu/main/repo.json
+HA repository: https://github.com/krisztian123/magichal-tv-quick-menu
+Telepítsd és nyisd meg a TV-appot, majd a böngészőben http://TV_IP:8765, admin/admin, kötelező jelszócsere, HA URL és token mentése.
+A HA alkalmazásáruházából telepítsd és indítsd a Magichal TV Menu 0.3.1-et. Az Ingress felületen állítsd be a csempéket.
+A tévé újraindítása után nyisd meg az appot. A 0.4.x régi szerverével együtt ne futtasd; a korábbi kísérleti telepítések migrációja nem automatikus.
+A webes konfigurátor HTTP-t használ, csak megbízható belső hálózaton érhető el biztonságosan; ne tedd ki az internetre.
+Teszt: LG OLED55A13LA, webOS 6.6.0 build 2001, firmware 03.60.96, Node.js 8.12.0. A helyben javított 0.5.2 működött, az új 0.5.3 IPK tiszta telepítését még ellenőrizni kell.

@@ -1,6 +1,6 @@
 {
   "id": "com.magichal.haoverlay",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "app": "com.magichal.haoverlay",
   "services": [
     "com.magichal.haoverlay.service"

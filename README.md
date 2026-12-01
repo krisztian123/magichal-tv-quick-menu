@@ -1,27 +1,38 @@
 # Magichal TV Quick Menu
 
-Experimental Home Assistant quick menu for rooted LG webOS TVs. Compact overlay, live entity states, and a Home Assistant app (add-on) to edit the tile layout. TV web configuration runs on port 8765.
+Home Assistant quick menu for rooted LG webOS TVs.
 
-## Versions
+**Development status:** experimental. The console-free installation flow below is the target for the next release, not an available release yet. Hardware testing is required.
 
-- TV app: 0.4.1
-- Home Assistant app: 0.3.0
+## End-user installation (planned)
 
-## Build and install
+### LG webOS TV
 
-On Linux with GNU tar, ar, SSH and SCP:
+1. Open Homebrew Channel on a rooted TV.
+2. Add the Magichal Homebrew repository (feed URL to be published with the first tested release).
+3. Install Magichal TV Quick Menu.
+4. Open the application once. It starts its bundled background HTTP service and shows the setup address if it is not configured.
+5. On a phone or computer on the same trusted LAN, open `http://TV_IP:8765`.
+6. Sign in as `admin` with password `admin`, then change the password before configuring anything else.
+7. Enter the Home Assistant URL and a long-lived access token, test the connection, and save.
 
-```sh
-sh scripts/build-ipk.sh
-sh scripts/install-tv.sh TV_IP
-```
+The overlay is for device controls only. All settings are in the browser. Closing or hiding the overlay should not interrupt the configuration service during its intended background lifetime. Reopening the app must restart the service if necessary.
 
-Replace `TV_IP` with the actual IPv4 address. Configure Home Assistant URL and token on the TV's configuration page. The default HA address is `http://homeassistant.local:8123`. See [Hungarian installation notes](docs/telepites.txt). New installations require changing the initial admin/admin password. Upgrades keep existing credentials.
+### Home Assistant OS
 
-The Home Assistant app can be installed from the local apps directory, or from the GitHub repository URL once published and accessible to Supervisor. A repository installation is distinct from an existing local app installation; do not run both editors simultaneously.
+1. Open Settings → Apps (Add-ons) → App store → Repositories.
+2. Add `https://github.com/krisztian123/magichal-tv-quick-menu`.
+3. Install and start Magichal TV Menu.
+4. Open its web UI and select, arrange and style the tiles.
 
-## Security and status
+This repository installation is planned; the app files must be published before it works. Home Assistant Container does not provide the Supervisor app store.
 
-Experimental software, not production-audited. Rooted TV required; do not expose port 8765 to the internet. HTTP is unencrypted; use a trusted network or SSH tunnel. The default config contains no token. Never commit device configuration, credentials or runtime files. The boot hook and privilege boundaries should receive a security review before public distribution. Actual webOS installation and boot behavior require hardware testing.
+## Security
 
-No license has been selected yet. Public redistribution terms will be decided by the project owner.
+Rooted TV and Homebrew Channel are prerequisites. Do not expose port 8765 to the internet. HTTP is unencrypted. Use a trusted LAN; first-use default credentials are public, so change them immediately. Store credentials using salted password hashing and keep runtime configuration and HA tokens out of the repository. Never return the saved token in browser configuration responses. Avoid a general-purpose root execution endpoint in the new design. The project is not production-audited.
+
+## Development
+
+Previous prototype: TV 0.4.1 / HA app 0.3.0. Developer build scripts are not end-user requirements. See [console-free release design](docs/console-free-release.md).
+
+No license has been selected yet.

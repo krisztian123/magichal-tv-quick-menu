@@ -3,6 +3,25 @@ set -eu
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
 VERSION=$(awk '/^Version: / {print $2}' tv-app/control)
+# Validate service metadata before packing (required by the TV installer).
+python3 - <<'PY'
+import json
+from pathlib import Path
+root = Path('tv-app/usr/palm')
+app = json.loads((root / 'applications/com.magichal.haoverlay/appinfo.json').read_text())
+package = json.loads((root / 'packages/com.magichal.haoverlay/packageinfo.json').read_text())
+assert package['app'] == app['id'] == package['id']
+for sid in package['services']:
+    assert sid.startswith(app['id'] + '.')
+    service = root / 'services' / sid
+    metadata = json.loads((service / 'services.json').read_text())
+    npm = json.loads((service / 'package.json').read_text())
+    assert metadata['id'] == sid == npm['name']
+    assert npm['version'] == app['version'] == package['version']
+    assert any(x['name'] == sid for x in metadata['services'])
+    assert all(x['name'].startswith(app['id'] + '.') for x in metadata['services'])
+    assert (service / npm['main']).is_file()
+PY
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT HUP INT TERM
 mkdir -p dist "$TMP/control" "$TMP/data"

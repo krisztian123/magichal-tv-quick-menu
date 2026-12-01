@@ -1,4 +1,6 @@
 {
+  "id": "com.magichal.haoverlay.service",
+  "description": "Magichal setup service",
   "services": [
     {
       "name": "com.magichal.haoverlay.service",

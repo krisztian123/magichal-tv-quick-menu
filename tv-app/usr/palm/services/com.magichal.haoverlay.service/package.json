@@ -1,6 +1,6 @@
 {
   "name": "com.magichal.haoverlay.service",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "main": "service.js",
   "description": "Magichal private setup service"
 }

@@ -1,0 +1,16 @@
+{
+  "paging": {
+    "page": 1,
+    "count": 1,
+    "maxPage": 1,
+    "itemsTotal": 1
+  },
+  "packages": [
+    {
+      "id": "com.magichal.haoverlay",
+      "title": "Magichal TV Quick Menu",
+      "iconUri": "https://raw.githubusercontent.com/krisztian123/magichal-tv-quick-menu/main/tv-app/usr/palm/applications/com.magichal.haoverlay/icon.png",
+      "manifestUrl": "https://github.com/krisztian123/magichal-tv-quick-menu/releases/download/v0.5.0/com.magichal.haoverlay.manifest.json"
+    }
+  ]
+}
